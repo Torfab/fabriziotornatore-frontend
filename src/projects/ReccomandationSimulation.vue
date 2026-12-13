@@ -346,6 +346,7 @@ const SCENARIO_TWO_VIDEOS: CatalogVideo[] = [
   { id: 130, title: 'Sensazione di disagio quando si esce dalla solita routine alimentare del weekend', durationSec: 67, hookMultiplier: 1.34, healthDelta: -20, tier: 2, engagementBoost: 1.03, themeAffinity: 1 },
 ]
 
+
 export default defineComponent({
   name: 'TwoScenariosView',
   components: {
