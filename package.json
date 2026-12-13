@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev-manu": "vite --host --port 3000",
-    "build": "run-p build-only",
+    "build": "vite build",
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --noEmit",
