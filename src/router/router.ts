@@ -38,6 +38,24 @@ const router = createRouter({
       name: 'didatticaArticle',
       component: () => import('../views/DidatticaArticleView.vue')
     },
+    
+    {
+      path: '/projects',
+      name: 'projects',
+      component: () => import('../views/ProjectsView.vue')
+    },
+    {
+
+      path: '/projects/reccomandationSimulation',
+      name: 'reccomandationSimulation',
+      component: () => import('../projects/ReccomandationSimulation.vue')
+    },
+
+    {
+      path: '/projects/reccomandationSimulation/results', // adatta il prefisso al path della tua pagina quiz
+      name: 'reccomandationSimulationResults',
+      component: () => import('../projects/ResultsReccomandationSimulation.vue'),
+    },
 
     {
       path: '/blog/:article',
