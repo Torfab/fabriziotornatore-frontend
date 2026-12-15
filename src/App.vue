@@ -20,10 +20,11 @@ import HeaderNavigation from './components/HeaderNavigation.vue'
 
 .mainview {
   margin: auto;
+  width: 100%;
   max-width: 1280px;
   padding: 0 2rem;
   padding-top: var(--height-header);
-  height: 100vh;
+  min-height: 100vh;
 }
 
 </style>

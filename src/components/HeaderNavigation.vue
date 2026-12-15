@@ -1,17 +1,7 @@
 <template>
   <header class="w-100 p-fluid">
-    <Sidebar v-model:visible="visibleLeft" class="p-sidebar-sm">
-      <div class="sidebar-link">
-        <RouterLink to="/" @click="visibleLeft = false">Home</RouterLink>
-      </div>
-    </Sidebar>
     <div :class="['outer-header', { shadow: scrollValue > 0 }]">
       <div class="w-100 m-auto inner-header">
-        <SimpleButton
-          @click="visibleLeft = true"
-          class="ml-2 nav-button mr-auto"
-          icon="bars"
-        ></SimpleButton>
         <a href="/" class="favicon-header">
           <img class="favicon-header-img" src="/favicon.svg" alt="site logo">
         </a>
@@ -28,19 +18,14 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import ThemeHandler from "@/Utility/ThemeHandler.vue";
-import Sidebar from "primevue/sidebar";
-import SimpleButton from "@/components/SimpleButton.vue";
 
 export default defineComponent({
   components: {
     ThemeHandler,
-    Sidebar,
-    SimpleButton,
   },
   data() {
     return {
       scrollValue: 0,
-      visibleLeft: false,
     };
   },
   created() {
@@ -82,6 +67,7 @@ export default defineComponent({
   display: flex;
   max-width: 1240px;
   height: 100%;
+  padding: 0 1rem;
 }
 
 header {
@@ -120,10 +106,6 @@ nav a:first-of-type {
 .nav-bar {
   display: none;
 }
-.nav-button {
-  display: block;
-  margin-right: auto;
-}
 .theme-handler-button {
   margin-top: auto;
   margin-bottom: auto;
@@ -133,10 +115,6 @@ nav a:first-of-type {
 
   .favicon-header {
     margin-right: 2rem;
-  }
-
-  .nav-button {
-    display: none
   }
 
   .nav-bar {
@@ -168,7 +146,4 @@ nav a:first-of-type {
   }
 }
 
-.sidebar-link {
-  text-align: center;
-}
 </style>

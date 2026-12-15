@@ -28,6 +28,7 @@ strong{
 
 #app {
   margin: 0 auto;
+  width: 100%;
   font-weight: normal;
 }
 
@@ -46,14 +47,6 @@ a,
 
 
 @media (min-width: 1024px) {
-  body {
-    place-items: center;
-  }
-
-  #app {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .blog-article {
     padding: 0 2rem;
   }
