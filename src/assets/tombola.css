@@ -1,0 +1,1075 @@
+
+        /* Reset e variabili tema caldo natalizio ad alto contrasto */
+
+        .tombola-page {
+            --bg-cream: #FAF6F0;
+            --surface: #FFFFFF;
+            --parchment: #F3ECE0;
+            --red: #8B1E24;
+            --red-dark: #631318;
+            --gold: #D4A017;
+            --gold-light: #F6E7B4;
+            --green: #1E5240;
+            --green-dark: #143A2D;
+            --ink: #2C1810;
+            --muted: #6E5D52;
+            --border: #E0D3BE;
+            --danger: #B91C1C;
+            --danger-bg: #FEE2E2;
+            --ok: #15803D;
+            --ok-bg: #DCFCE7;
+            --board-cell: #FFFEFC;
+            --board-cell-alt: #F5EFE5;
+            --card-cell: #FFFEFC;
+            --card-cell-alt: #F5F0E8;
+            --board-title: #1E5240;
+            --shadow: 0 3px 12px rgba(44, 24, 16, 0.08);
+            --radius: 14px;
+        }
+
+        .tombola-page {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        .tombola-page {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--ink);
+            line-height: 1.4;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tombola-page button, .tombola-page input {
+            font-family: inherit;
+            padding: 0;
+        }
+
+        /* Header compatto */
+        .tombola-page .app-header {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #FFFFFF;
+            border-bottom: 3px solid var(--gold);
+            padding: 10px 14px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .tombola-page .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tombola-page .brand h1 {
+            font-size: clamp(1.1rem, 3vw, 1.45rem);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: #FFFFFF;
+        }
+
+        .tombola-page .brand h1::before {
+            content: '✦';
+            color: var(--gold-light);
+            font-size: 0.8em;
+            margin-right: 0.45rem;
+        }
+
+        .tombola-page .brand p {
+            font-size: 0.74rem;
+            color: var(--gold-light);
+        }
+
+        .tombola-page .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tombola-page .stat-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(212, 160, 23, 0.7);
+            color: #FFFFFF;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Contenitore principale */
+        .tombola-page .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 12px 42px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Pannelli */
+        .tombola-page .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--gold);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px;
+            min-width: 0;
+        }
+
+        .tombola-page .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--parchment);
+        }
+
+        .tombola-page .panel-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--red-dark);
+        }
+
+        .tombola-page .panel-title.green {
+            color: var(--green);
+        }
+
+        .tombola-page .panel-title.board-title {
+            color: var(--board-title);
+            letter-spacing: 0.04em;
+        }
+
+        .tombola-page .panel-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        /* Controlli estrazione */
+        .tombola-page .controls-bar {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .tombola-page .controls-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tombola-page .last-draw-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tombola-page .last-ball {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--red) 0%, var(--red-dark) 100%);
+            border: 3px solid var(--gold);
+            color: #FFFFFF;
+            font-size: 1.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(139, 30, 36, 0.3);
+        }
+
+        .tombola-page .last-meta .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            font-weight: 800;
+        }
+
+        .tombola-page .last-meta .status {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-top: 2px;
+        }
+
+        .tombola-page .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 640px) {
+            .tombola-page .actions-row {
+                justify-content: stretch;
+            }
+            .tombola-page .actions-row .btn {
+                flex: 1 1 auto;
+            }
+        }
+
+        /* Pulsanti */
+        .tombola-page .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 10px;
+            padding: 8px 13px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tombola-page .btn:active {
+            transform: scale(0.96);
+        }
+
+        .tombola-page .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .tombola-page .btn-primary {
+            background: var(--red);
+            color: #FFFFFF;
+            border-color: var(--gold);
+        }
+
+        .tombola-page .btn-primary:hover:not(:disabled) {
+            background: var(--red-dark);
+        }
+
+        .tombola-page .btn-green {
+            background: var(--green);
+            color: #FFFFFF;
+            border-color: var(--gold);
+        }
+
+        .tombola-page .btn-green:hover:not(:disabled) {
+            background: var(--green-dark);
+        }
+
+        .tombola-page .btn-secondary {
+            background: var(--parchment);
+            color: var(--ink);
+            border-color: var(--border);
+        }
+
+        .tombola-page .btn-secondary:hover:not(:disabled) {
+            background: var(--parchment);
+        }
+
+        .tombola-page .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .tombola-page .btn-danger:hover:not(:disabled) {
+            background: #FECACA;
+        }
+
+        .tombola-page .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            border-radius: 8px;
+        }
+
+        /* Striscia Ultimi estratti */
+        .tombola-page .history-wrap {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--parchment);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tombola-page .history-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 240px;
+            min-width: 0;
+        }
+
+        .tombola-page .history-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .tombola-page .history-list {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            overflow: hidden;
+            padding: 4px 2px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .tombola-page .history-chip-wrap {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .tombola-page .history-chip {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--parchment);
+            border: 1.5px solid var(--border);
+            color: var(--ink);
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tombola-page .history-chip.latest {
+            background: linear-gradient(145deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #FFFFFF;
+            border-color: var(--gold);
+            box-shadow: 0 2px 6px rgba(139, 30, 36, 0.3);
+        }
+
+        .tombola-page .history-chip.first {
+            background: linear-gradient(145deg, var(--green) 0%, var(--green-dark) 100%);
+            color: #FFFFFF;
+            border-color: var(--gold);
+        }
+
+        /* Tabellone 1-90: SEMPRE 2 colonne x 3 righe anche su mobile */
+        .tombola-page .board-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(6px, 1.8vw, 14px);
+            width: 100%;
+        }
+
+        .tombola-page .sub-board {
+            background: linear-gradient(145deg, rgba(212, 160, 23, 0.08), transparent 55%), var(--parchment);
+            border: 1.5px solid rgba(212, 160, 23, 0.6);
+            border-radius: 10px;
+            padding: clamp(4px, 1.2vw, 9px);
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: clamp(3px, 0.9vw, 6px);
+            min-width: 0;
+        }
+
+        .tombola-page .board-cell {
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            min-width: 0;
+            min-height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--board-cell);
+            color: var(--ink);
+            font-size: clamp(0.7rem, 2.6vw, 1.12rem);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .tombola-page .board-cell:nth-child(even) {
+            background: var(--board-cell-alt);
+        }
+
+        .tombola-page .board-cell:active {
+            transform: scale(0.92);
+        }
+
+        .tombola-page .board-cell.extracted {
+            background: linear-gradient(145deg, #A3262D 0%, var(--red-dark) 100%);
+            color: #FFFFFF;
+            border-color: var(--gold);
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+        }
+
+        /* Sezione Le Mie Cartelle */
+        .tombola-page .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tombola-page .user-card {
+            background: var(--surface);
+            border: 1.5px solid rgba(30, 82, 64, 0.35);
+            border-radius: 12px;
+            padding: 10px;
+            min-width: 0;
+        }
+
+        .tombola-page .user-card.has-prize {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.28);
+        }
+
+        .tombola-page .user-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .tombola-page .user-card-title-row {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tombola-page .user-card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tombola-page .user-card-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .tombola-page .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            background: var(--parchment);
+            color: var(--ink);
+        }
+
+        .tombola-page .badge-prize {
+            background: linear-gradient(135deg, var(--gold) 0%, #B3830B 100%);
+            color: #FFFFFF;
+            border-color: #8E6808;
+        }
+
+        .tombola-page .user-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tombola-page .card-grid-shell {
+            background: rgba(30, 82, 64, 0.08);
+            border: 1px solid rgba(30, 82, 64, 0.22);
+            border-radius: 8px;
+            padding: clamp(4px, 1vw, 8px);
+        }
+
+        .tombola-page .card-grid {
+            display: grid;
+            grid-template-columns: repeat(9, minmax(0, 1fr));
+            gap: clamp(2px, 0.8vw, 6px);
+        }
+
+        .tombola-page .card-cell {
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            min-width: 0;
+            min-height: 28px;
+            border-radius: 6px;
+            font-size: clamp(0.68rem, 2.4vw, 1.05rem);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tombola-page .card-cell.empty {
+            background: rgba(30, 82, 64, 0.09);
+            border: 1px solid rgba(30, 82, 64, 0.12);
+        }
+
+        .tombola-page .card-cell.num {
+            background: var(--card-cell);
+            color: var(--ink);
+            border: 1px solid rgba(212, 160, 23, 0.55);
+            cursor: pointer;
+        }
+
+        .tombola-page .card-cell.num:nth-child(even) {
+            background: var(--card-cell-alt);
+        }
+
+        .tombola-page .card-cell.num.hit {
+            background: linear-gradient(145deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #FFFFFF;
+            border-color: var(--gold);
+        }
+
+        .tombola-page .card-cell.num.hit::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            border: 1px solid var(--gold);
+        }
+
+        .tombola-page .card-row-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tombola-page .row-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+        }
+
+        .tombola-page .row-pill.win {
+            background: var(--gold-light);
+            border-color: var(--gold);
+            color: var(--red-dark);
+        }
+
+        /* Modali */
+        .tombola-page .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.62);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            z-index: 60;
+            overflow-y: auto;
+        }
+
+        .tombola-page .modal-backdrop.open {
+            display: flex;
+        }
+
+        .tombola-page .modal-box {
+            background: var(--surface);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 680px;
+            padding: 16px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+            margin: auto;
+        }
+
+        .tombola-page .modal-box.sm {
+            max-width: 390px;
+            text-align: center;
+        }
+
+        .tombola-page .history-modal-box {
+            max-width: 760px;
+            padding: 12px;
+        }
+
+        .tombola-page .history-modal-box .modal-head {
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tombola-page .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--parchment);
+        }
+
+        .tombola-page .modal-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .tombola-page .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--parchment);
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Cronologia modale */
+        .tombola-page .history-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .tombola-page .history-stat-box {
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .tombola-page .history-stat-box .hs-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .tombola-page .history-stat-box .hs-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-top: 2px;
+        }
+
+        .tombola-page .history-stat-box.first-box {
+            border-color: rgba(30, 82, 64, 0.5);
+            background: rgba(30, 82, 64, 0.07);
+        }
+        .tombola-page .history-stat-box.first-box .hs-value { color: var(--green); }
+
+        .tombola-page .history-stat-box.last-box {
+            border-color: rgba(139, 30, 36, 0.5);
+            background: rgba(139, 30, 36, 0.07);
+        }
+        .tombola-page .history-stat-box.last-box .hs-value { color: var(--red-dark); }
+
+        .tombola-page .history-order-toggle {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+            background: var(--parchment);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .tombola-page .history-order-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 8px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .tombola-page .history-order-btn.active {
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .tombola-page .history-modal-list {
+            max-height: 56vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+            gap: 6px;
+            justify-items: center;
+            align-content: start;
+        }
+
+        .tombola-page .history-modal-list > .empty-cards {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+
+        .tombola-page .history-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+
+        .tombola-page .history-number:hover {
+            transform: scale(1.08);
+        }
+
+        .tombola-page .history-number.is-first {
+            background: var(--green);
+            color: #FFFFFF;
+            border-color: var(--green);
+        }
+
+        .tombola-page .history-number.is-last {
+            background: var(--red);
+            color: #FFFFFF;
+            border-color: var(--red);
+        }
+
+        /* Editor cartella */
+        .tombola-page .editor-step-window {
+            overflow: hidden;
+        }
+
+        .tombola-page .wizard-forward-enter-active,
+        .tombola-page .wizard-forward-leave-active,
+        .tombola-page .wizard-back-enter-active,
+        .tombola-page .wizard-back-leave-active {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .tombola-page .wizard-forward-enter-from {
+            opacity: 0;
+            transform: translateX(24px);
+        }
+
+        .tombola-page .wizard-forward-leave-to {
+            opacity: 0;
+            transform: translateX(-24px);
+        }
+
+        .tombola-page .wizard-back-enter-from {
+            opacity: 0;
+            transform: translateX(-24px);
+        }
+
+        .tombola-page .wizard-back-leave-to {
+            opacity: 0;
+            transform: translateX(24px);
+        }
+
+        .tombola-page .editor-step,
+        .tombola-page .manual-step {
+            min-width: 0;
+        }
+
+        .tombola-page .manual-step {
+            display: grid;
+            gap: 10px;
+        }
+
+        .tombola-page .manual-row {
+            display: grid;
+            grid-template-columns: 56px minmax(0, 1fr);
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tombola-page .manual-row label {
+            color: var(--ink);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .tombola-page .manual-row input {
+            width: 100%;
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-cream);
+            color: var(--ink);
+            font-size: 0.9rem;
+        }
+
+        .tombola-page .manual-error {
+            margin: 0;
+            padding: 8px 10px;
+            border: 1px solid var(--danger);
+            border-radius: 8px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .tombola-page .manual-step .modal-footer {
+            margin-top: 0;
+        }
+
+        .tombola-page .editor-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .tombola-page .field {
+            flex: 1 1 200px;
+        }
+
+        .tombola-page .field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--ink);
+        }
+
+        .tombola-page .field input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-cream);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tombola-page .editor-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tombola-page .editor-scroll {
+            overflow-x: auto;
+            background: rgba(30, 82, 64, 0.08);
+            border: 1px solid rgba(30, 82, 64, 0.25);
+            border-radius: 10px;
+            padding: 8px;
+        }
+
+        .tombola-page .editor-table {
+            min-width: 470px;
+        }
+
+        .tombola-page .editor-header-row, .tombola-page .editor-row, .tombola-page .editor-footer-row {
+            display: grid;
+            grid-template-columns: repeat(9, minmax(0, 1fr)) 46px;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .tombola-page .editor-header-row {
+            margin-bottom: 4px;
+            text-align: center;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .tombola-page .editor-row {
+            margin-bottom: 4px;
+        }
+
+        .tombola-page .editor-cell-input {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            text-align: center;
+            border-radius: 7px;
+            border: 2px solid rgba(30, 82, 64, 0.2);
+            background: var(--surface);
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--ink);
+            padding: 0;
+        }
+
+        .tombola-page .editor-cell-input.filled {
+            background: var(--bg-cream);
+            border-color: rgba(212, 160, 23, 0.7);
+        }
+
+        .tombola-page .editor-cell-input.selected {
+            border-color: var(--gold);
+            background: var(--gold-light);
+            box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.45);
+        }
+
+        .tombola-page .editor-cell-input.invalid {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .tombola-page .counter-badge {
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 4px 2px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .tombola-page .counter-badge.ok {
+            background: var(--ok-bg);
+            color: var(--ok);
+            border-color: var(--ok-border);
+        }
+
+        .tombola-page .counter-badge.err {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .tombola-page .editor-cell-bar {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+        }
+
+        .tombola-page .validation-box {
+            margin-top: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .tombola-page .validation-box.ok {
+            background: var(--ok-bg);
+            color: var(--ok);
+            border-color: var(--ok-border);
+        }
+
+        .tombola-page .validation-box.err {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .tombola-page .validation-box ul {
+            margin-top: 4px;
+            padding-left: 18px;
+            font-weight: 600;
+        }
+
+        .tombola-page .modal-footer {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .tombola-page .modal-footer .btn {
+            flex: 1;
+        }
+
+        .tombola-page .empty-cards {
+            text-align: center;
+            padding: 20px 12px;
+            border-radius: 10px;
+            border: 1.5px dashed var(--border);
+            background: var(--bg-cream);
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .tombola-page .app-footer {
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--muted);
+            padding: 6px 0 16px;
+        }
+.tombola-page { font-size: 16px; color-scheme: light; }
+.tombola-page .remaining-count { margin-left: 4px; }
+.tombola-page .cards-actions, .tombola-page .editor-cell-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tombola-page .confirmation-title { color: var(--red-dark); margin-bottom: 8px; }
+.tombola-page .confirmation-message { font-size: 0.86rem; }
+.tombola-page .column-label { font-size: 0.65rem; font-weight: 700; text-align: center; color: var(--muted); }
+.tombola-page .card-cell.empty { cursor: default; }
+.tombola-page { --danger-border: #fca5a5; --ok-border: #86efac; }
+html[data-theme='light'] .tombola-page { color-scheme: light; }
+html[data-theme='dark'] .tombola-page {
+  color-scheme: dark;
+  --bg-cream: #171412;
+  --surface: #26211d;
+  --parchment: #39302a;
+  --red: #c34a50;
+  --red-dark: #79262c;
+  --gold: #d4aa48;
+  --gold-light: #f6e7b4;
+  --green: #4a9977;
+  --green-dark: #245a43;
+  --ink: #f3e9dd;
+  --muted: #c2b0a1;
+  --border: #55473b;
+  --danger: #ff8585;
+  --danger-bg: #4a2424;
+  --danger-border: #804444;
+  --ok: #87d8a0;
+  --ok-bg: #1f3b2a;
+  --ok-border: #376847;
+  --board-cell: #302a25;
+  --board-cell-alt: #38312b;
+  --card-cell: #302a25;
+  --card-cell-alt: #38312b;
+  --board-title: #f6e7b4;
+  --shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+    

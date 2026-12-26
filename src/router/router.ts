@@ -45,6 +45,11 @@ const router = createRouter({
       component: () => import('../views/ProjectsView.vue')
     },
     {
+      path: '/projects/tombola',
+      name: 'tombola',
+      component: () => import('../projects/Tombola.vue')
+    },
+    {
 
       path: '/projects/reccomandationSimulation',
       name: 'reccomandationSimulation',

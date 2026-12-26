@@ -2,6 +2,7 @@
   <div>
     <div class="grid">
       <CardItem title="Recommendation simulation" image="pi-sitemap" class="col-12 md:col-6" @click="goTo('projects/reccomandationSimulation')"></CardItem>
+      <CardItem title="Tabellone della Tombola" image="pi-th-large" class="col-12 md:col-6" @click="goTo('projects/tombola')"></CardItem>
     </div>
   </div>
 </template>
