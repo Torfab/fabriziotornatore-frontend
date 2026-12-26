@@ -180,7 +180,7 @@ const getManualGrid = ():
 const saveManualEntry = () => {
   if (manualError.value) return
   const result = getManualGrid()
-  if (result.error) {
+  if (result.grid === null) {
     manualError.value = `Cartella non valida: ${result.error}`
     clearManualErrorTimer()
     manualErrorTimer = setTimeout(() => {
