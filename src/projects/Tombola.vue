@@ -403,8 +403,7 @@ onUnmounted(() => window.removeEventListener('pagehide', saveState))
     <header class="app-header">
       <div class="header-inner">
         <div class="brand">
-          <h1>Tabellone della Tombola</h1>
-          <p>Stato sincronizzato 1–90 • Cartelle personali</p>
+          <h1>Tombola</h1>
         </div>
         <div class="header-actions">
           <span class="stat-pill">Estratti: {{ 90 - remainingCount }}/90</span>
@@ -438,7 +437,6 @@ onUnmounted(() => window.removeEventListener('pagehide', saveState))
         @remove="requestDelete"
         @toggle-number="toggleNumber"
       />
-      <footer class="app-footer">Salvataggio automatico locale attivo.</footer>
     </main>
 
     <TombolaHistoryModal
